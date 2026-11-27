@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task Manager</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="/script.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <h1>Task Manager</h1>
+      <p>Organize Your Work And Boost Productivity</p>
+    </header>
+
+    <main>
+      <section class="stats">
+        <div class="total_tasks">
+          <h3>Total Tasks</h3>
+          <span class="total_tasks_count"></span>
+        </div>
+
+        <div class="completed_tasks">
+          <h3>Completed Tasks</h3>
+          <span class="completed_tasks_count"></span>
+        </div>
+
+        <div class="in_progress_tasks">
+          <h3>In Progress Tasks</h3>
+          <span class="in_progress_tasks_count"></span>
+        </div>
+      </section>
+
+      <section class="controls">
+        <div class="search_tasks">
+          <input type="text" />
+        </div>
+
+        <select name="priority" id="priority">
+          <option value="">Priority</option>
+          <option value="low">Low</option>
+          <option value="medium">Medium</option>
+          <option value="high">High</option>
+        </select>
+
+        <select name="status" id="status">
+          <option value="">Status</option>
+          <option value="all">All</option>
+          <option value="completed">Completed</option>
+          <option value="pending">In Process</option>
+        </select>
+      </section>
+
+      <section class="tasks_list"></section>
+    </main>
+  </body>
+</html>
