@@ -3,3 +3,129 @@
   padding: 0;
   box-sizing: border-box;
 }
+
+body {
+  background-color: #f9fafc;
+  height: 100dvh;
+}
+
+header {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 20px;
+}
+
+.stats {
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  padding: 20px;
+}
+
+.stats .stat_card {
+  flex: 0 1 200px;
+  padding: 20px;
+  border: 2px solid black;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.controls {
+  display: flex;
+  margin-top: 10px;
+  gap: 20px;
+  align-items: center;
+  justify-content: center;
+}
+
+.controls button {
+  padding: 6px 12px;
+  border-radius: 8px;
+  outline: none;
+  background-color: black;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+.search_task {
+  flex: 0 1 200px;
+}
+
+.search_task input {
+  width: 100%;
+  padding: 4px 0px;
+}
+
+.controls select {
+  padding: 4px 12px;
+}
+
+.tasks_list {
+  width: 80%;
+  margin: 0 auto;
+  margin-top: 20px;
+  padding: 10px;
+  border: 2px solid black;
+  border-radius: 10px;
+}
+
+.tasks_list .task {
+  border: 2px solid black;
+  border-radius: 10px;
+}
+
+/*  */
+/* add task  */
+/*  */
+.add_task {
+  border: 2px solid black;
+  border-radius: 6px;
+  width: 350px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: none;
+  z-index: 100000;
+  background-color: whitesmoke;
+}
+
+.add_task .main {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.add_task .main input {
+  padding: 3px;
+}
+
+.add_task .main select {
+  padding: 3px;
+}
+
+.add_task .main * {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.add_task .main .description_priority {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-direction: row;
+}
+
+.main .description_priority * {
+  flex: 0 1 100%;
+}
