@@ -15,24 +15,24 @@
 
     <main>
       <section class="stats">
-        <div class="total_tasks">
+        <div class="total_tasks stat_card">
           <h3>Total Tasks</h3>
-          <span class="total_tasks_count"></span>
+          <span class="total_tasks_count">0</span>
         </div>
 
-        <div class="completed_tasks">
+        <div class="completed_tasks stat_card">
           <h3>Completed Tasks</h3>
-          <span class="completed_tasks_count"></span>
+          <span class="completed_tasks_count">0</span>
         </div>
 
-        <div class="in_progress_tasks">
+        <div class="in_progress_tasks stat_card">
           <h3>In Progress Tasks</h3>
-          <span class="in_progress_tasks_count"></span>
+          <span class="in_progress_tasks_count">0</span>
         </div>
       </section>
 
       <section class="controls">
-        <div class="search_tasks">
+        <div class="search_task">
           <input type="text" />
         </div>
 
@@ -49,9 +49,65 @@
           <option value="completed">Completed</option>
           <option value="pending">In Process</option>
         </select>
+
+        <button class="add_task_btn">ADD Task</button>
       </section>
 
-      <section class="tasks_list"></section>
+      <section class="tasks_list">
+        <div class="task">
+          <h1>heloo</h1>
+        </div>
+      </section>
+
+      <section class="add_task">
+        <div class="header">
+          <h1>Create Task</h1>
+        </div>
+
+        <div class="main">
+          <form action="" class="input_form">
+            <div class="task_title">
+              <span class="task_title_heading">Task Title</span>
+              <input
+                type="text"
+                id="task_title_input"
+                name="task_title_input"
+              />
+            </div>
+
+            <div class="description_priority">
+              <div class="description">
+                <span class="task_description_heading">Description</span>
+                <input
+                  type="text"
+                  id="description"
+                  name="task_description_input"
+                />
+              </div>
+
+              <div class="priority">
+                <span class="task_prority_heading">Priority</span>
+                <select name="task_select_priority" id="select_priority">
+                  <option value="">Priority</option>
+                  <option value="low">Low</option>
+                  <option value="medium">Medium</option>
+                  <option value="high">High</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="add_task_due_date">
+              <span>Due Date</span>
+              <input type="date" name="task_due_date" id="" />
+            </div>
+          </form>
+        </div>
+
+        <div class="footer">
+          <button class="cancel_btn">Cancel</button>
+          <button class="submit_btn">Submit</button>
+        </div>
+      </section>
     </main>
   </body>
 </html>
