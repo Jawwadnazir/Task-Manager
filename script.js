@@ -3,19 +3,50 @@ const add_task = document.querySelector(".add_task");
 const input_form = document.querySelector(".input_form");
 const cancel_btn = document.querySelector(".cancel_btn");
 const submit_btn = document.querySelector(".submit_btn");
+const tasks_list = document.querySelector(".tasks_list");
+const total_tasks_count = document.querySelector(".total_tasks_count");
 
 const totalTasks = [];
-const taskState = {};
+let taskState = {};
+
+function createTaskHtml(task) {
+  const createdElement = document.createElement("div");
+  createdElement.classList.add("task");
+  createdElement.innerHTML = `
+          <h2 class="task_head">${task.task_title_input}</h2>
+          <p class="description">${task.task_description_input}</p>
+          <div class="meta_info">
+            <span class="priority">${task.task_select_priority}</span>
+            <span class="date">${task.task_due_date}</span>
+          </div>`;
+
+  return createdElement;
+}
+
+function renderTasks() {
+  tasks_list.innerHTML = "";
+  totalTasks.map((task) => {
+    const taskHtml = createTaskHtml(task);
+    tasks_list.append(taskHtml);
+  });
+}
+
+function renderStats() {
+  total_tasks_count.innerHTML = totalTasks.length;
+}
+
+function render() {
+  renderTasks();
+  renderStats();
+}
 
 function handleInputForm(e) {
-  console.dir(e.target);
   const { name, value } = e.target;
   taskState[name] = value;
 }
 
 function handleAddTaskBtn(e) {
   e.stopPropagation();
-  console.dir(e.target);
 
   if (add_task.style.display == "flex") {
     add_task.style.display = "";
@@ -24,8 +55,12 @@ function handleAddTaskBtn(e) {
   }
 }
 
-function handleSubmit(){
-    console.log("submitted");
+function handleSubmit() {
+  taskState = { ...taskState, task_status: "pending" };
+  totalTasks.push(taskState);
+  add_task.style.display = "";
+  render();
+  taskState = {};
 }
 
 // ----------------------
@@ -46,4 +81,4 @@ cancel_btn.addEventListener("click", (e) => {
 });
 
 // ------------------------------------------------------
-submit_btn.addEventListener('click',handleSubmit);
+submit_btn.addEventListener("click", handleSubmit);
