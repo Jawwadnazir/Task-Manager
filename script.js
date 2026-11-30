@@ -5,6 +5,11 @@ const cancel_btn = document.querySelector(".cancel_btn");
 const submit_btn = document.querySelector(".submit_btn");
 const tasks_list = document.querySelector(".tasks_list");
 const total_tasks_count = document.querySelector(".total_tasks_count");
+// const completed_tasks_count = document.querySelector(".completed_tasks_count");
+const in_progress_tasks_count = document.querySelector(
+  ".in_progress_tasks_count",
+);
+const priority = document.querySelector("#status");
 
 const totalTasks = [];
 let taskState = {};
@@ -25,14 +30,22 @@ function createTaskHtml(task) {
 
 function renderTasks() {
   tasks_list.innerHTML = "";
-  totalTasks.map((task) => {
-    const taskHtml = createTaskHtml(task);
-    tasks_list.append(taskHtml);
-  });
+  if (priority.value == "") {
+    totalTasks.map((task) => {
+      const taskHtml = createTaskHtml(task);
+      tasks_list.append(taskHtml);
+    });
+  }
 }
 
 function renderStats() {
   total_tasks_count.innerHTML = totalTasks.length;
+  completed_tasks_count.innerHTML = totalTasks.filter((task) => {
+    return task.task_status == "completed";
+  });
+  in_progress_tasks_count.innerHTML = totalTasks.filter((task) => {
+    return task.task_status == "pending";
+  }).length;
 }
 
 function render() {
@@ -61,6 +74,7 @@ function handleSubmit() {
   add_task.style.display = "";
   render();
   taskState = {};
+  input_form.reset();
 }
 
 // ----------------------
