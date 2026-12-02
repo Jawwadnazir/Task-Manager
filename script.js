@@ -12,7 +12,7 @@ const in_progress_tasks_count = document.querySelector(
 const priority = document.querySelector("#priority");
 const status_option = document.querySelector("#status");
 
-let totalTasks = [];
+const totalTasks = [];
 let taskState = {};
 
 function createTaskHtml(task) {
@@ -35,6 +35,13 @@ function createTaskHtml(task) {
 
 function renderTasks() {
   tasks_list.innerHTML = "";
+
+  if (status_option.value == "all") {
+    totalTasks.map((task) => {
+      const taskHtml = createTaskHtml(task);
+      tasks_list.append(taskHtml);
+    });
+  }
 
   if (status_option.value) {
     totalTasks
@@ -68,7 +75,7 @@ function renderStats() {
   total_tasks_count.innerHTML = totalTasks.length;
   completed_tasks_count.innerHTML = totalTasks.filter((task) => {
     return task.task_status == "completed";
-  });
+  }).length;
   in_progress_tasks_count.innerHTML = totalTasks.filter((task) => {
     return task.task_status == "pending";
   }).length;
@@ -97,7 +104,7 @@ function handleAddTaskBtn(e) {
 function handleSubmit() {
   taskState = {
     ...taskState,
-    task_status: "completed",
+    task_status: "pending",
     task_id: crypto.randomUUID(),
   };
   totalTasks.push(taskState);
@@ -114,11 +121,21 @@ function handleSubmit() {
 
 tasks_list.addEventListener("click", (e) => {
   console.dir(e.target.parentElement.dataset.task_id);
+
   const filteredTask = totalTasks.find(
     (task) => task.task_id == e.target.parentElement.dataset.task_id,
   );
-  console.log(filteredTask);
+
   filteredTask.task_status = "completed";
+
+  const filteredTaskIndex = totalTasks.findIndex(
+    (task) => task.task_id == filteredTask.task_id,
+  );
+
+  console.log(filteredTask, filteredTaskIndex);
+
+  totalTasks.splice(filteredTaskIndex, 1, filteredTask);
+  render();
 });
 
 // -----------------------------------------------------
